@@ -9,60 +9,43 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class TransportShip implements Spaceship {
+public class TransportShip extends myAbstractSpaceship {
 
-	public TransportShip(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, int cargoCapacity, int passengerCapacity) {
-		// TODO (Question 2): implement
-	}
+	private static final int BASE_ANNUAL_MAINTENANCE_COST = 3000;
+	private static final int CARGO_COST_PER_MEGATON = 5;
+	private static final int COST_PER_PASSENGER = 3;
 
-	@Override
-	public String getName() {
-		// TODO (Question 2): implement
-		return null;
-	}
+	private final int cargoCapacity;
+	private final int passengerCapacity;
 
-	@Override
-	public int getCommissionYear() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public float getMaximalSpeed() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public int getFirePower() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public Set<? extends CrewMember> getCrewMembers() {
-		// TODO (Question 2): implement
-		return null;
+	public TransportShip(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers,
+			int cargoCapacity, int passengerCapacity) {
+		super(name, commissionYear, maximalSpeed, crewMembers);
+		this.cargoCapacity = cargoCapacity;
+		this.passengerCapacity = passengerCapacity;
 	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		// TODO (Question 2): implement
-		return 0;
+		return BASE_ANNUAL_MAINTENANCE_COST
+				+ CARGO_COST_PER_MEGATON * cargoCapacity
+				+ COST_PER_PASSENGER * passengerCapacity;
 	}
 
 	// How much cargo the ship can carry, in megatons
 	public int getCargoCapacity() {
-		// TODO (Question 2): implement
-		return 0;
+		return cargoCapacity;
 	}
 
 	// How many passengers the ship can carry
 	public int getPassengerCapacity() {
-		// TODO (Question 2): implement
-		return 0;
+		return passengerCapacity;
 	}
 
-	// TODO (Question 3): ships also need toString, equals and hashCode.
-	// Decide in which classes they should be written.
+	@Override
+	public String toString() {
+		return super.toString()
+				+ "\n\tCargoCapacity=" + cargoCapacity
+				+ "\n\tPassengerCapacity=" + passengerCapacity;
+	}
 }
